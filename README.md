@@ -132,6 +132,10 @@ LEIAME.md                Guia rápido de uso
 
 Abra uma [issue](../../issues) com a versão do Windows, a tela usada, o que você esperava e o que aconteceu. Antes de enviar imagens, esconda dados pessoais, como o seu nome de usuário.
 
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE). Você pode usar, modificar e redistribuir, desde que mantenha o aviso de direitos autorais de xXDyballaXx.
+
 ## Aviso
 
 Use por sua conta e risco. Este projeto não tem vínculo com Microsoft, AMD, NVIDIA, Valve ou outras empresas citadas.
