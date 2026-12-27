@@ -1,0 +1,46 @@
+<UserControl x:Class="xXDyballaXx.App.Views.AppsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel IsEnabled="{Binding Op.IsIdle}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,16,14">
+            <TextBlock Text="Aplicativos" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Dim}" Margin="0,2,0,14" Text="Remova só o que você não usa. Os dispensáveis aparecem primeiro, mas nada vem marcado. Loja, Segurança do Windows, drivers e componentes do sistema são protegidos." />
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Total}" Style="{StaticResource Body}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Remover marcados" Style="{StaticResource BtnMain}" Command="{Binding RemoveCommand}" />
+                    <TextBlock Text="Buscar" Style="{StaticResource Dim}" VerticalAlignment="Center" Margin="6,0,8,0" />
+                    <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Width="190" VerticalAlignment="Center" FontSize="14" AutomationProperties.Name="Buscar aplicativo" />
+                    <CheckBox Content="Mostrar protegidos" IsChecked="{Binding ShowProtected}" Margin="16,0,0,0" VerticalAlignment="Center" FontSize="14" />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+        <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" Height="4" Margin="0,0,16,8" Visibility="{Binding IsLoading, Converter={StaticResource Vis}}" />
+        <ListBox ItemsSource="{Binding Items}" Background="Transparent" BorderThickness="0" Padding="0,0,16,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Focusable" Value="False" />
+                    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter /></ControlTemplate></Setter.Value></Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBox}" Padding="16,10" Margin="0,0,0,6">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsChecked}" IsEnabled="{Binding CanCheck}" MinWidth="0" Margin="0,0,14,0" VerticalAlignment="Center" AutomationProperties.Name="{Binding App.Name}" />
+                            <StackPanel>
+                                <WrapPanel>
+                                    <TextBlock Text="{Binding App.Name}" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" />
+                                    <Border Style="{StaticResource Badge}" BorderBrush="{StaticResource Magenta}" Visibility="{Binding Suggested, Converter={StaticResource Vis}}"><TextBlock Text="Dispensável" FontSize="12" Foreground="{StaticResource Magenta}" /></Border>
+                                    <Border Style="{StaticResource Badge}" Visibility="{Binding Protected, Converter={StaticResource Vis}}"><TextBlock Text="Protegido" FontSize="12" Foreground="{StaticResource Muted}" /></Border>
+                                </WrapPanel>
+                                <TextBlock Text="{Binding App.Reason}" Style="{StaticResource Dim}" Margin="0,2,0,0" />
+                                <TextBlock Text="{Binding Detail}" Style="{StaticResource Dim}" FontSize="12" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

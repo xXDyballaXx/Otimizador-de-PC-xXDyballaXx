@@ -1,0 +1,25 @@
+<Application x:Class="xXDyballaXx.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:xXDyballaXx.App.ViewModels"
+             xmlns:v="clr-namespace:xXDyballaXx.App.Views"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.Dark.xaml" />
+                <ResourceDictionary Source="Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}"><v:HomeView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CleanupViewModel}"><v:CleanupView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AppsViewModel}"><v:AppsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:OptionsViewModel}"><v:OptionsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PerformanceViewModel}"><v:OptionsView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PerformanceHeader}"><v:PerformanceHeaderView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:GameViewModel}"><v:GameView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:MaintenanceViewModel}"><v:MaintenanceView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:HistoryViewModel}"><v:HistoryView /></DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AboutViewModel}"><v:AboutView /></DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

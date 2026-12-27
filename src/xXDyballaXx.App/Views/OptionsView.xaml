@@ -1,0 +1,49 @@
+<UserControl x:Class="xXDyballaXx.App.Views.OptionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:xXDyballaXx.App">
+    <DockPanel IsEnabled="{Binding Op.IsIdle}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,16,14">
+            <TextBlock Text="{Binding Title}" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Dim}" Margin="0,2,0,14" Text="{Binding Subtitle}" />
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Total}" Style="{StaticResource Body}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Revisar e aplicar" Style="{StaticResource BtnMain}" Command="{Binding ApplyCommand}" />
+                    <Button Content="Escolher recomendados" Style="{StaticResource Btn}" Command="{Binding SelectRecommendedCommand}" Visibility="{Binding ShowRisk, Converter={StaticResource Vis}}" />
+                    <Button Content="Ler de novo" Style="{StaticResource Btn}" Command="{Binding RefreshCommand}" />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0">
+            <StackPanel>
+                <ContentControl Content="{Binding Header}" Focusable="False" />
+                <ItemsControl ItemsSource="{Binding Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border x:Name="Box" Style="{StaticResource CardBox}" Padding="16,12" Margin="0,0,0,8">
+                                <DockPanel>
+                                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Desired}" IsEnabled="{Binding State.Available}" AutomationProperties.Name="{Binding Def.Title}" />
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <TextBlock Text="{Binding Def.Title}" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" />
+                                            <ContentControl Content="{Binding Def.Risk}" ContentTemplate="{StaticResource RiskBadge}" Focusable="False" Visibility="{Binding DataContext.ShowRisk, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Vis}}" />
+                                            <Border Style="{StaticResource Badge}" BorderBrush="{StaticResource Cyan}" Visibility="{Binding RecommendedText, Converter={x:Static app:NotNull.Instance}}"><TextBlock Text="{Binding RecommendedText}" FontSize="12" Foreground="{StaticResource Cyan}" /></Border>
+                                            <Border Style="{StaticResource Badge}" Visibility="{Binding Def.RequiresAdmin, Converter={StaticResource Vis}}"><TextBlock Text="Pede administrador" FontSize="12" Foreground="{StaticResource Muted}" /></Border>
+                                        </WrapPanel>
+                                        <TextBlock Text="{Binding Def.What}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding Def.Gain}" Style="{StaticResource Dim}" Visibility="{Binding Def.Gain, Converter={x:Static app:NotNull.Instance}}" />
+                                        <TextBlock Style="{StaticResource Body}" FontSize="13" Margin="0,4,0,0"><Run Text="Agora: " Foreground="{StaticResource Muted}" /><Run Text="{Binding State.Text, Mode=OneWay}" /></TextBlock>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Dirty}" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Magenta}" /></DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

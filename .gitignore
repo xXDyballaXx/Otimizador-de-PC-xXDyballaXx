@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+publicado/
+TestResults/
+.vs/
+*.user
+*.pdb
+*.log

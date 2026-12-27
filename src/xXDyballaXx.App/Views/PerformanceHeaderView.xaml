@@ -1,0 +1,41 @@
+<UserControl x:Class="xXDyballaXx.App.Views.PerformanceHeaderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Border Style="{StaticResource CardBox}" Padding="16,12" Margin="0,0,0,8">
+            <DockPanel>
+                <ComboBox DockPanel.Dock="Right" Width="270" ItemsSource="{Binding Plans}" SelectedItem="{Binding SelectedPlan}" DisplayMemberPath="Name" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="14" AutomationProperties.Name="Plano de energia" />
+                <StackPanel>
+                    <WrapPanel><TextBlock Text="Plano de energia" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" />
+                        <Border Style="{StaticResource Badge}" BorderBrush="{StaticResource Green}"><TextBlock Text="Risco baixo" FontSize="12" Foreground="{StaticResource Green}" /></Border></WrapPanel>
+                    <TextBlock Style="{StaticResource Dim}" Margin="0,4,0,0" Text="Define o quanto o processador economiza energia. Planos de alto desempenho gastam mais e esquentam mais." />
+                    <TextBlock Style="{StaticResource Dim}" Text="Ganho esperado: pequeno em jogos, em computadores de mesa." />
+                    <TextBlock Style="{StaticResource Body}" FontSize="13" Margin="0,4,0,0"><Run Text="Agora: " Foreground="{StaticResource Muted}" /><Run Text="{Binding ActivePlanName, Mode=OneWay}" /></TextBlock>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border Style="{StaticResource CardBox}" Padding="16,12" Margin="0,0,0,8">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Abrir configurações de tela" Style="{StaticResource Btn}" Margin="20,0,0,0" VerticalAlignment="Center" Command="{Binding OpenDisplaySettingsCommand}" />
+                <StackPanel>
+                    <TextBlock Text="Taxa de atualização do monitor" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,4" />
+                    <ItemsControl ItemsSource="{Binding Monitors}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock x:Name="T" Text="{Binding Text}" Style="{StaticResource Dim}" />
+                                <DataTemplate.Triggers><DataTrigger Binding="{Binding Warning}" Value="True"><Setter TargetName="T" Property="Foreground" Value="{StaticResource Amber}" /></DataTrigger></DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border Style="{StaticResource CardBox}" Padding="16,12" Margin="0,0,0,8">
+            <StackPanel>
+                <WrapPanel><TextBlock Text="Integridade de Memória (VBS)" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" />
+                    <Border Style="{StaticResource Badge}"><TextBlock Text="Só informação" FontSize="12" Foreground="{StaticResource Muted}" /></Border></WrapPanel>
+                <TextBlock Text="{Binding MemoryIntegrity}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

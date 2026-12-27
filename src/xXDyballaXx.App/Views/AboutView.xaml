@@ -1,0 +1,30 @@
+<UserControl x:Class="xXDyballaXx.App.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0">
+        <StackPanel MaxWidth="620" Margin="0,16,0,20">
+            <Image Source="/Assets/logo.png" Width="170" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Text="xXDyballaXx" FontSize="42" FontWeight="Bold" Foreground="{StaticResource Neon}" HorizontalAlignment="Center" Margin="0,12,0,0" />
+            <TextBlock Text="Criado por xXDyballaXx" Style="{StaticResource Body}" FontSize="18" HorizontalAlignment="Center" Margin="0,6,0,0" />
+            <TextBlock Text="{Binding Version}" Style="{StaticResource Dim}" HorizontalAlignment="Center" Margin="0,4,0,24" />
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="Compromissos" Style="{StaticResource H2}" />
+                    <TextBlock Style="{StaticResource Dim}" Margin="0,0,0,6" Text="Nenhum dado seu é enviado para a internet." />
+                    <TextBlock Style="{StaticResource Dim}" Margin="0,0,0,6" Text="Nada muda sem você ver a lista e confirmar. Os valores originais são guardados antes." />
+                    <TextBlock Style="{StaticResource Dim}" Margin="0,0,0,6" Text="Antivírus, firewall, Windows Update, UAC e arquivo de paginação não são desativados." />
+                    <TextBlock Style="{StaticResource Dim}" Text="{Binding DataFolder, StringFormat='O histórico e as medições ficam só neste PC, em {0}'}" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBox}" Visibility="{Binding IsReal, Converter={StaticResource Vis}}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Abrir em simulação" Style="{StaticResource Btn}" Margin="16,0,0,0" VerticalAlignment="Center" Command="{Binding OpenSimulationCommand}" />
+                    <StackPanel>
+                        <TextBlock Text="Modo de simulação" Style="{StaticResource H2}" Margin="0,0,0,4" />
+                        <TextBlock Style="{StaticResource Dim}" Text="Abre outra janela em que você pode experimentar tudo sem alterar o PC." />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

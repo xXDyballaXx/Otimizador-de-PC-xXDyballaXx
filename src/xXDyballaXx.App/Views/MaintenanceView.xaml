@@ -1,0 +1,34 @@
+<UserControl x:Class="xXDyballaXx.App.Views.MaintenanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:xXDyballaXx.App">
+    <DockPanel IsEnabled="{Binding Op.IsIdle}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,16,14">
+            <TextBlock Text="Manutenção" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Dim}" Margin="0,2,0,0" Text="Ferramentas oficiais do próprio Windows. Todas pedem permissão de administrador. Use quando houver problemas; não é preciso rodar sempre." />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0">
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBox}" Padding="16,12" Margin="0,0,0,8">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Executar" Style="{StaticResource Btn}" Margin="20,0,0,0" VerticalAlignment="Center" IsEnabled="{Binding Available}"
+                                        Command="{Binding DataContext.RunCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <TextBlock Text="{Binding Task.Title}" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" />
+                                        <ContentControl Content="{Binding Task.Risk}" ContentTemplate="{StaticResource RiskBadge}" Focusable="False" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding Task.What}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding Task.Gain}" Style="{StaticResource Dim}" />
+                                    <TextBlock Text="{Binding Result}" Style="{StaticResource Body}" FontSize="13" Margin="0,6,0,0" Visibility="{Binding Result, Converter={x:Static app:NotNull.Instance}}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,53 @@
+<UserControl x:Class="xXDyballaXx.App.Views.GameView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0" IsEnabled="{Binding Op.IsIdle}">
+        <StackPanel>
+            <TextBlock Text="Modo Jogo" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Dim}" Margin="0,2,0,14" Text="Aplica ajustes temporários, fecha só os programas que você marcar e restaura tudo quando o jogo fecha. Deixe este aplicativo aberto (pode minimizar) enquanto joga." />
+            <Border Style="{StaticResource CardBox}" BorderBrush="{StaticResource Neon}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,0">
+                        <Button Content="ATIVAR MODO JOGO" Style="{StaticResource BtnMain}" FontSize="17" Padding="28,16" Margin="0" Command="{Binding StartCommand}" Visibility="{Binding IsStopped, Converter={StaticResource Vis}}" />
+                        <Button Content="Encerrar e restaurar" Style="{StaticResource Btn}" FontSize="17" Padding="28,16" Margin="0" BorderBrush="{StaticResource Magenta}" Command="{Binding StopCommand}" Visibility="{Binding IsActive, Converter={StaticResource Vis}}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding GameName}" Style="{StaticResource H1}" FontSize="20" />
+                        <TextBlock Text="{Binding GamePath}" Style="{StaticResource Dim}" />
+                        <TextBlock Style="{StaticResource Body}" Margin="0,6,0,10"><Run Text="Estado: " Foreground="{StaticResource Muted}" /><Run Text="{Binding Status, Mode=OneWay}" /></TextBlock>
+                        <Button Content="Escolher o jogo (.exe)" Style="{StaticResource Btn}" HorizontalAlignment="Left" Command="{Binding ChooseGameCommand}" Visibility="{Binding IsStopped, Converter={StaticResource Vis}}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="Ajustes temporários" Style="{StaticResource H2}" />
+                    <ItemsControl ItemsSource="{Binding Profile}">
+                        <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Style="{StaticResource Dim}" Margin="0,2" /></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBox}" IsEnabled="{Binding IsStopped}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <Button DockPanel.Dock="Right" Content="Atualizar lista" Style="{StaticResource Btn}" Margin="0" Command="{Binding RefreshCommand}" />
+                        <TextBlock Text="Programas abertos: marque os que devem fechar" Style="{StaticResource H2}" VerticalAlignment="Center" Margin="0" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Dim}" Text="Steam, antitrapaça, drivers, segurança e partes do Windows não aparecem aqui, para não atrapalhar o jogo." />
+                    <CheckBox IsChecked="{Binding Force}" Margin="0,8,0,8" FontSize="14" Content="Fechar à força os que não responderem (perde o que não foi salvo)" />
+                    <ItemsControl ItemsSource="{Binding Items}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,3">
+                                    <Button DockPanel.Dock="Right" Content="Este é o jogo" Style="{StaticResource Btn}" Padding="10,5" Margin="0" Command="{Binding DataContext.UseRunningCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Detail}" Style="{StaticResource Dim}" Width="190" VerticalAlignment="Center" />
+                                    <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding App.Title}" FontSize="14" VerticalAlignment="Center" ToolTip="{Binding App.Path}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

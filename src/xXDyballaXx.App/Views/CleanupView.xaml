@@ -1,0 +1,47 @@
+<UserControl x:Class="xXDyballaXx.App.Views.CleanupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel IsEnabled="{Binding Op.IsIdle}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,16,14">
+            <TextBlock Text="Limpeza" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Dim}" Margin="0,2,0,14" Text="Marque o que deseja limpar. Senhas, cookies, histórico, Downloads e arquivos pessoais nunca são tocados. Limpar libera espaço; não aumenta o FPS." />
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Total}" Style="{StaticResource Body}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Limpar marcados" Style="{StaticResource BtnMain}" Command="{Binding CleanCommand}" />
+                    <Button Content="Marcar recomendados" Style="{StaticResource Btn}" Command="{Binding SelectRecommendedCommand}" />
+                    <Button Content="Medir de novo" Style="{StaticResource Btn}" Command="{Binding RefreshCommand}" />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,16,0">
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBox}" Padding="16,12" Margin="0,0,0,8">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsChecked}" IsEnabled="{Binding CanCheck}" MinWidth="0" Margin="0,0,14,0" VerticalAlignment="Center" AutomationProperties.Name="{Binding Target.Name}" />
+                                <StackPanel DockPanel.Dock="Right" Width="190" Margin="16,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SizeText}" Style="{StaticResource Body}" FontWeight="SemiBold" TextAlignment="Right" />
+                                    <TextBlock Text="{Binding Note}" Style="{StaticResource Dim}" TextAlignment="Right" />
+                                    <Button Content="Medir (admin)" Style="{StaticResource Btn}" Padding="10,5" Margin="0,6,0,0" HorizontalAlignment="Right" Visibility="{Binding NeedsAdminToMeasure, Converter={StaticResource Vis}}"
+                                            Command="{Binding DataContext.MeasureAdminCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <TextBlock Text="{Binding Target.Name}" Style="{StaticResource Body}" FontSize="15" FontWeight="SemiBold" />
+                                        <ContentControl Content="{Binding Target.Risk}" ContentTemplate="{StaticResource RiskBadge}" Focusable="False" />
+                                        <Border Style="{StaticResource Badge}" BorderBrush="{StaticResource Cyan}" Visibility="{Binding Target.Recommended, Converter={StaticResource Vis}}"><TextBlock Text="Recomendado" FontSize="12" Foreground="{StaticResource Cyan}" /></Border>
+                                        <Border Style="{StaticResource Badge}" Visibility="{Binding Target.NeedsAdmin, Converter={StaticResource Vis}}"><TextBlock Text="Pede administrador" FontSize="12" Foreground="{StaticResource Muted}" /></Border>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding Target.What}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding Target.Gain, StringFormat=Ganho esperado: {0}}" Style="{StaticResource Dim}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

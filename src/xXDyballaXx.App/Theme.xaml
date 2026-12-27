@@ -1,0 +1,142 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Bg" Color="#0B0D17" />
+    <SolidColorBrush x:Key="Side" Color="#10131F" />
+    <SolidColorBrush x:Key="Card" Color="#161A2B" />
+    <SolidColorBrush x:Key="CardHover" Color="#1E2339" />
+    <SolidColorBrush x:Key="Line" Color="#2A3150" />
+    <SolidColorBrush x:Key="Fg" Color="#EEF0FA" />
+    <SolidColorBrush x:Key="Muted" Color="#AEB6D2" />
+    <SolidColorBrush x:Key="Cyan" Color="#00E5FF" />
+    <SolidColorBrush x:Key="Magenta" Color="#FF4FDB" />
+    <SolidColorBrush x:Key="Green" Color="#4ADE80" />
+    <SolidColorBrush x:Key="Amber" Color="#FBBF24" />
+    <SolidColorBrush x:Key="Red" Color="#FF6B7A" />
+    <LinearGradientBrush x:Key="Neon" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00E5FF" Offset="0" /><GradientStop Color="#FF4FDB" Offset="1" />
+    </LinearGradientBrush>
+    <!-- Cor de destaque dos controles do tema Fluent -->
+    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#00C8E0" />
+    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#00B4CA" />
+    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#009DB0" />
+    <BooleanToVisibilityConverter x:Key="Vis" />
+
+    <Style x:Key="Body" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Dim" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="H1" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+        <Setter Property="FontSize" Value="26" /><Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style x:Key="H2" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+        <Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+    <Style x:Key="Icon" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets" /><Setter Property="FontSize" Value="18" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="CardBox" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Card}" /><Setter Property="BorderBrush" Value="{StaticResource Line}" />
+        <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="18" /><Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+    <Style x:Key="Badge" TargetType="Border">
+        <Setter Property="CornerRadius" Value="4" /><Setter Property="Padding" Value="8,2" /><Setter Property="Margin" Value="8,0,0,0" />
+        <Setter Property="BorderThickness" Value="1" /><Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+    </Style>
+
+    <!-- Etiqueta de risco: Content = Risk -->
+    <DataTemplate x:Key="RiskBadge">
+        <Border x:Name="B" Style="{StaticResource Badge}" BorderBrush="{StaticResource Green}">
+            <TextBlock x:Name="T" Text="Risco baixo" FontSize="12" Foreground="{StaticResource Green}" />
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding}" Value="Medium"><Setter TargetName="T" Property="Text" Value="Risco médio" /><Setter TargetName="T" Property="Foreground" Value="{StaticResource Amber}" /><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Amber}" /></DataTrigger>
+            <DataTrigger Binding="{Binding}" Value="High"><Setter TargetName="T" Property="Text" Value="Risco alto" /><Setter TargetName="T" Property="Foreground" Value="{StaticResource Red}" /><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Red}" /></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <Style x:Key="Btn" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Fg}" /><Setter Property="Background" Value="{StaticResource CardHover}" />
+        <Setter Property="BorderBrush" Value="#3A4370" /><Setter Property="FontSize" Value="14" /><Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="16,9" /><Setter Property="Cursor" Value="Hand" /><Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="B" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Cyan}" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Cyan}" /></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.75" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.4" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="BtnMain" TargetType="Button" BasedOn="{StaticResource Btn}">
+        <Setter Property="Background" Value="#00D5EE" /><Setter Property="Foreground" Value="#06121A" /><Setter Property="BorderBrush" Value="#00D5EE" />
+    </Style>
+
+    <Style x:Key="Switch" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Margin" Value="20,0,0,0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <TextBlock x:Name="T" Text="Desligado" Width="76" FontSize="13" TextAlignment="Right" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <Border x:Name="B" Width="46" Height="24" CornerRadius="12" Background="#262C44" BorderBrush="#7F89AE" BorderThickness="1">
+                            <Ellipse x:Name="E" Width="14" Height="14" Fill="#C5CBE3" HorizontalAlignment="Left" Margin="4,0" />
+                        </Border>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="T" Property="Text" Value="Ligado" /><Setter TargetName="T" Property="Foreground" Value="{StaticResource Fg}" />
+                            <Setter TargetName="B" Property="Background" Value="#00C8E0" /><Setter TargetName="B" Property="BorderBrush" Value="#00C8E0" />
+                            <Setter TargetName="E" Property="HorizontalAlignment" Value="Right" /><Setter TargetName="E" Property="Fill" Value="#06121A" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Fg}" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Magenta}" /></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.35" /><Setter TargetName="T" Property="Opacity" Value="0.6" /></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NavList" TargetType="ListBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource Muted}" /><Setter Property="Cursor" Value="Hand" /><Setter Property="FontSize" Value="15" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="B" CornerRadius="8" Margin="10,2" Padding="0,10" Background="Transparent">
+                        <Grid>
+                            <Border x:Name="Bar" Width="3" HorizontalAlignment="Left" CornerRadius="2" Background="{StaticResource Magenta}" Visibility="Hidden" />
+                            <ContentPresenter Margin="14,0,8,0" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Card}" /></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Card}" /></Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="B" Property="Background" Value="{StaticResource CardHover}" />
+                            <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                            <Setter Property="Foreground" Value="{StaticResource Fg}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
